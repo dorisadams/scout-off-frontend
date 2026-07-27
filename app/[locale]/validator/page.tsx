@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
+import { useTranslations } from 'next-intl';
 import { useRequireWallet } from '@/hooks/useRequireWallet';
 import { checkIsValidator } from '@/lib/contract';
 import ErrorBoundary from '@/components/ui/ErrorBoundary';
@@ -11,6 +12,7 @@ import RevokeForm from '@/components/validator/RevokeForm';
 import type { Player } from '@/types';
 
 function ValidatorDashboardContent() {
+  const t = useTranslations('validator_dashboard');
   const { walletAddress: publicKey } = useRequireWallet();
   const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null);
   const [authChecking, setAuthChecking] = useState(true);
@@ -43,9 +45,9 @@ function ValidatorDashboardContent() {
   if (authChecking) {
     return (
       <div className="flex flex-col gap-8">
-        <h1 className="text-3xl font-bold text-white">Validator Dashboard</h1>
-        <p className="text-gray-400 animate-pulse">
-          Verifying validator status…
+        <h1 className="text-3xl font-bold text-white">{t('title')}</h1>
+        <p className="text-gray-400 animate-pulse" role="status">
+          {t('loading')}
         </p>
       </div>
     );
@@ -55,10 +57,10 @@ function ValidatorDashboardContent() {
   if (!isAuthorized) {
     return (
       <div className="flex flex-col gap-8">
-        <h1 className="text-3xl font-bold text-white">Validator Dashboard</h1>
+        <h1 className="text-3xl font-bold text-white">{t('title')}</h1>
         <EmptyState
-          title="Validator Access Only"
-          description="Your wallet is not registered as an approved validator. Contact an administrator to request validator access."
+          title={t('empty_title')}
+          description={t('empty_description')}
         />
       </div>
     );
@@ -66,11 +68,13 @@ function ValidatorDashboardContent() {
 
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="text-3xl font-bold text-white">Validator Dashboard</h1>
+      <h1 className="text-3xl font-bold text-white">{t('title')}</h1>
 
       {/* Player search section */}
       <div className="bg-brand-card border border-gray-800 rounded-xl p-6">
-        <h2 className="text-lg font-semibold text-white mb-4">Find a Player</h2>
+        <h2 className="text-lg font-semibold text-white mb-4">
+          {t('section_find_player')}
+        </h2>
         <ValidatorPlayerSearch onSelect={handlePlayerSelected} />
       </div>
 
@@ -86,11 +90,14 @@ function ValidatorDashboardContent() {
               {selectedPlayer.vitals.name}
             </h3>
             <p className="text-gray-400 text-sm">
-              {selectedPlayer.vitals.position} · {selectedPlayer.vitals.region}·{' '}
-              {selectedPlayer.vitals.nationality}
+              {t('selected_player_meta', {
+                position: selectedPlayer.vitals.position,
+                region: selectedPlayer.vitals.region,
+                nationality: selectedPlayer.vitals.nationality,
+              })}
             </p>
             <p className="text-gray-500 text-xs mt-2 font-mono">
-              ID: {selectedPlayer.id}
+              {t('selected_player_id', { id: selectedPlayer.id })}
             </p>
           </div>
 

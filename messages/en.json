@@ -48,8 +48,44 @@
     "player_not_found": "Player not found",
     "no_players": "No players found"
   },
+  "validator_dashboard": {
+    "title": "Validator Dashboard",
+    "loading": "Verifying validator status…",
+    "empty_title": "Validator Access Only",
+    "empty_description": "Your wallet is not registered as an approved validator. Contact an administrator to request validator access.",
+    "section_find_player": "Find a Player",
+    "selected_player_id": "ID: {id}",
+    "selected_player_meta": "{position} · {region} · {nationality}"
+  },
   "player_profile": {
     "back_to_scout_dashboard": "← Back to Scout Dashboard"
+  },
+  "scout_profile": {
+    "page_title": "Scout Profile",
+    "page_description": "Browse this scout's subscription details and recent activity.",
+    "not_found_title": "Scout not found",
+    "not_found_description": "The scout profile you are looking for does not exist or has been removed.",
+    "error_title": "Couldn't load scout",
+    "error_description": "We hit a problem loading this scout's profile. Please try again in a moment.",
+    "back_to_scout_dashboard": "← Back to Scout Dashboard",
+    "stats_contacted_players": "Players Contacted",
+    "stats_trial_offers": "Trial Offers",
+    "metadata_title": "{name} — Scout Profile"
+  },
+  "contact_modal": {
+    "title": "Player Contact Details",
+    "subtitle": "These contact details were unlocked by your pay_to_contact transaction.",
+    "loading": "Unlocking contact details…",
+    "error_title": "Couldn't unlock contact details",
+    "error_description": "The on-chain unlock failed. You have not been charged.",
+    "field_email": "Email",
+    "field_phone": "Phone",
+    "field_telegram": "Telegram",
+    "field_unavailable": "Not provided",
+    "action_copy": "Copy",
+    "action_copied": "Copied",
+    "action_close": "Close",
+    "action_try_again": "Try again"
   },
   "player_dashboard": {
     "title": "Player Dashboard",
@@ -103,6 +139,29 @@
     "upload": "Upload",
     "view_details": "View Details",
     "view_more": "View More"
+  },
+  "activity_feed": {
+    "title": "Activity Feed",
+    "live_badge": "Live",
+    "no_activity": "No recent activity.",
+    "time_just_now": "just now",
+    "time_seconds": "{seconds}s ago",
+    "time_minutes": "{minutes}m ago",
+    "time_hours": "{hours}h ago",
+    "time_days": "{days}d ago",
+    "event_player_registered": "{name} registered",
+    "event_milestone_approved": "{scout} approved {milestone}",
+    "event_milestone_revoked": "{milestone} revoked for {player}",
+    "event_trial_offer_logged": "{player} received a trial offer",
+    "event_scout_subscribed": "{scout} subscribed",
+    "event_scout_subscribed_with_tier": "{scout} subscribed ({tier})",
+    "event_player_contacted": "{scout} contacted {player}",
+    "event_fees_withdrawn": "Platform fees withdrawn",
+    "event_fees_withdrawn_with_amount": "Platform fees withdrawn ({amount} XLM)",
+    "event_unknown": "Event",
+    "event_default_player": "Player",
+    "event_default_scout": "A scout",
+    "event_default_milestone": "milestone"
   },
   "sponsorship": {
     "badge": "Coming Soon",

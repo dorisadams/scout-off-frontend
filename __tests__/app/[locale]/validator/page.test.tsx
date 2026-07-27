@@ -9,6 +9,28 @@ jest.mock('@/hooks/useRequireWallet', () => ({
   useRequireWallet: () => ({ walletAddress: mockWalletAddress }),
 }));
 
+// Mirror the validator_dashboard namespace in messages/en.json so existing
+// English-string assertions keep working after the i18n refactor.
+jest.mock('next-intl', () => ({
+  useTranslations: () => {
+    const dict: Record<string, string> = {
+      title: 'Validator Dashboard',
+      loading: 'Verifying validator status…',
+      empty_title: 'Validator Access Only',
+      empty_description:
+        'Your wallet is not registered as an approved validator. Contact an administrator to request validator access.',
+      section_find_player: 'Find a Player',
+      selected_player_id: 'ID: {id}',
+      selected_player_meta: '{position} · {region} · {nationality}',
+    };
+    return (key: string, vars?: Record<string, unknown>) => {
+      const tpl = dict[key] ?? key;
+      if (!vars) return tpl;
+      return tpl.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+    };
+  },
+}));
+
 jest.mock('@/lib/contract', () => ({
   checkIsValidator: (...args: unknown[]) => mockCheckIsValidator(...args),
 }));
@@ -157,7 +179,7 @@ describe('ValidatorDashboard page', () => {
     await waitFor(() => {
       expect(screen.getByText('Jane Doe')).toBeInTheDocument();
     });
-    expect(screen.getByText(/Forward · EU· French/)).toBeInTheDocument();
+    expect(screen.getByText(/Forward · EU · French/)).toBeInTheDocument();
     expect(screen.getByText('ID: player-1')).toBeInTheDocument();
     expect(screen.getByTestId('approve-form')).toBeInTheDocument();
     expect(screen.getByTestId('revoke-form')).toHaveTextContent('player-1');
