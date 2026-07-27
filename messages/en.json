@@ -63,6 +63,21 @@
     "stats_trial_offers": "Trial Offers",
     "metadata_title": "{name} — Scout Profile"
   },
+  "contact_modal": {
+    "title": "Player Contact Details",
+    "subtitle": "These contact details were unlocked by your pay_to_contact transaction.",
+    "loading": "Unlocking contact details…",
+    "error_title": "Couldn't unlock contact details",
+    "error_description": "The on-chain unlock failed. You have not been charged.",
+    "field_email": "Email",
+    "field_phone": "Phone",
+    "field_telegram": "Telegram",
+    "field_unavailable": "Not provided",
+    "action_copy": "Copy",
+    "action_copied": "Copied",
+    "action_close": "Close",
+    "action_try_again": "Try again"
+  },
   "player_dashboard": {
     "title": "Player Dashboard",
     "welcome": "Welcome to Player Dashboard",
