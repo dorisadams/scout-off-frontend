@@ -11,6 +11,43 @@ jest.mock('@/hooks/useContractEvents', () => ({
   useContractEvents: (...args: any[]) => mockUseContractEvents(...args),
 }));
 
+// Mock next-intl's `useTranslations` with a key-aware translator so the test
+// keeps asserting on the English strings actually rendered for users. The
+// translation table matches the activity_feed namespace in messages/en.json.
+jest.mock('next-intl', () => ({
+  useTranslations: () => {
+    const dict: Record<string, string> = {
+      title: 'Activity Feed',
+      live_badge: 'Live',
+      no_activity: 'No recent activity.',
+      time_just_now: 'just now',
+      time_seconds: '{seconds}s ago',
+      time_minutes: '{minutes}m ago',
+      time_hours: '{hours}h ago',
+      time_days: '{days}d ago',
+      event_player_registered: '{name} registered',
+      event_milestone_approved: '{scout} approved {milestone}',
+      event_milestone_revoked: '{milestone} revoked for {player}',
+      event_trial_offer_logged: '{player} received a trial offer',
+      event_scout_subscribed: '{scout} subscribed',
+      event_scout_subscribed_with_tier: '{scout} subscribed ({tier})',
+      event_player_contacted: '{scout} contacted {player}',
+      event_fees_withdrawn: 'Platform fees withdrawn',
+      event_fees_withdrawn_with_amount:
+        'Platform fees withdrawn ({amount} XLM)',
+      event_unknown: 'Event',
+      event_default_player: 'Player',
+      event_default_scout: 'A scout',
+      event_default_milestone: 'milestone',
+    };
+    return (key: string, vars?: Record<string, unknown>) => {
+      const template = dict[key] ?? key;
+      if (!vars) return template;
+      return template.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+    };
+  },
+}));
+
 describe('ActivityFeed', () => {
   beforeEach(() => {
     jest.clearAllMocks();

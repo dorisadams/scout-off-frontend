@@ -48,8 +48,44 @@
     "player_not_found": "TODO: Machine-translated - Mchezaji hajafikiwa",
     "no_players": "TODO: Machine-translated - Hakuna wachezaji waliopatikana"
   },
+  "validator_dashboard": {
+    "title": "TODO: Machine-translated - Dashibodi ya Mthibitishaji",
+    "loading": "TODO: Machine-translated - Inathibitisha hali ya mthibitishaji…",
+    "empty_title": "TODO: Machine-translated - Wathibitishaji Pekee",
+    "empty_description": "TODO: Machine-translated - Pochi yako haijasajiliwa kama mthibitishaji aliyekubaliwa. Wasiliana na msimamizi kuomba ufikiaji wa mthibitishaji.",
+    "section_find_player": "TODO: Machine-translated - Tafuta Mchezaji",
+    "selected_player_id": "TODO: Machine-translated - Kitambulisho: {id}",
+    "selected_player_meta": "TODO: Machine-translated - {position} · {region} · {nationality}"
+  },
   "player_profile": {
     "back_to_scout_dashboard": "← Rudi kwenye Dashibodi ya Scout"
+  },
+  "scout_profile": {
+    "page_title": "Wasifu wa Scout",
+    "page_description": "Vinjari maelezo ya usajili na shughuli za hivi karibuni za scout huyu.",
+    "not_found_title": "Scout hajapatikana",
+    "not_found_description": "Wasifu wa scout unaoutafuta haupo au umeondolewa.",
+    "error_title": "Imeshindwa kupakia scout",
+    "error_description": "Tumepata tatizo kupakia wasifu wa scout huyu. Tafadhali jaribu tena baadaye.",
+    "back_to_scout_dashboard": "← Rudi kwenye Dashibodi ya Scout",
+    "stats_contacted_players": "Wachezaji Waliwasiliana",
+    "stats_trial_offers": "Matoleo ya Majaribio",
+    "metadata_title": "{name} — Wasifu wa Scout"
+  },
+  "contact_modal": {
+    "title": "TODO: Machine-translated - Maelezo ya Mwasiliano wa Mchezaji",
+    "subtitle": "TODO: Machine-translated - Maelezo haya ya mwasiliano yamefunguliwa na muamala wako wa pay_to_contact.",
+    "loading": "TODO: Machine-translated - Inafungua maelezo ya mwasiliano…",
+    "error_title": "TODO: Machine-translated - Imeshindwa kufungua maelezo ya mwasiliano",
+    "error_description": "TODO: Machine-translated - Kufungua kwa mtandao kimeshindwa. Hukutozwa.",
+    "field_email": "TODO: Machine-translated - Barua pepe",
+    "field_phone": "TODO: Machine-translated - Simu",
+    "field_telegram": "Telegram",
+    "field_unavailable": "TODO: Machine-translated - Haijatolewa",
+    "action_copy": "TODO: Machine-translated - Nakili",
+    "action_copied": "TODO: Machine-translated - Imenakiliwa",
+    "action_close": "Funga",
+    "action_try_again": "TODO: Machine-translated - Jaribu tena"
   },
   "player_dashboard": {
     "title": "Dashibodi ya Mchezaji",
@@ -103,6 +139,29 @@
     "upload": "TODO: Machine-translated - Pakua",
     "view_details": "TODO: Machine-translated - Tazama Maelezo",
     "view_more": "TODO: Machine-translated - Tazama Zaidi"
+  },
+  "activity_feed": {
+    "title": "Mlisho wa Shughuli",
+    "live_badge": "Moja kwa moja",
+    "no_activity": "Hakuna shughuli za hivi karibuni.",
+    "time_just_now": "sasa hivi",
+    "time_seconds": "sekunde {seconds} zilizopita",
+    "time_minutes": "dakika {minutes} zilizopita",
+    "time_hours": "saa {hours} zilizopita",
+    "time_days": "siku {days} zilizopita",
+    "event_player_registered": "{name} amesajiliwa",
+    "event_milestone_approved": "{scout} amekubali {milestone}",
+    "event_milestone_revoked": "{milestone} imetenguliwa kwa {player}",
+    "event_trial_offer_logged": "{player} amepokea toleo la majaribio",
+    "event_scout_subscribed": "{scout} amejisajili",
+    "event_scout_subscribed_with_tier": "{scout} amejisajili ({tier})",
+    "event_player_contacted": "{scout} amempigia {player}",
+    "event_fees_withdrawn": "Ada za jukwaa zimetolewa",
+    "event_fees_withdrawn_with_amount": "Ada za jukwaa zimetolewa ({amount} XLM)",
+    "event_unknown": "Tukio",
+    "event_default_player": "Mchezaji",
+    "event_default_scout": "Scout",
+    "event_default_milestone": "Kiweko"
   },
   "sponsorship": {
     "badge": "TODO: Machine-translated - Inakuja Hivi Karibuni",

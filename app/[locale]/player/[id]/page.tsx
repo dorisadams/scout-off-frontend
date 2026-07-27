@@ -17,8 +17,6 @@ import ContactModal from '@/components/scout/ContactModal';
 import Button from '@/components/ui/Button';
 import QRModal from '@/components/ui/QRModal';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
-import TransactionStatus from '@/components/ui/TransactionStatus';
-import type { TxStatus } from '@/components/ui/TransactionStatus';
 import TruncatedAddress from '@/components/ui/TruncatedAddress';
 
 export default function PlayerProfile() {
@@ -26,7 +24,10 @@ export default function PlayerProfile() {
   const { publicKey } = useWallet();
   const t = useTranslations('player_profile');
   const { player, loading: playerLoading, refetch } = usePlayer(id ?? null);
-  const { unlock, loading: contacting } = usePayToContact(id ?? '');
+  // Loading flag is shared with ContactModal — both use the same hook
+  // instance for the same (playerId, scoutWallet) key, so the Pay button
+  // disables while the modal's auto-unlock is in flight.
+  const { loading: contacting } = usePayToContact(id ?? '');
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const {
     subscription,
@@ -35,7 +36,6 @@ export default function PlayerProfile() {
   } = useSubscription();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
-  const [contactTxStatus, setContactTxStatus] = useState<TxStatus | null>(null);
   const [liveFee, setLiveFee] = useState<number | null>(null);
   const [feeCheckStatus, setFeeCheckStatus] = useState<
     'idle' | 'checking' | 'ok' | 'error'
@@ -70,9 +70,10 @@ export default function PlayerProfile() {
     feeCheckStatus === 'ok' &&
     liveFee !== null &&
     liveFee !== PLATFORM_CONTACT_FEE_XLM;
-  const displayFee = feeCheckStatus === 'ok' && liveFee !== null
-    ? liveFee
-    : PLATFORM_CONTACT_FEE_XLM;
+  const displayFee =
+    feeCheckStatus === 'ok' && liveFee !== null
+      ? liveFee
+      : PLATFORM_CONTACT_FEE_XLM;
 
   const confirmMessage = (() => {
     if (!player) return '';
@@ -88,15 +89,13 @@ export default function PlayerProfile() {
     return `Unlock contact details for ${player.vitals.name}? Fee: ${displayFee} XLM will be deducted from your wallet.`;
   })();
 
-  async function handleConfirm() {
-    setContactTxStatus('pending');
-    try {
-      await unlock();
-      setContactTxStatus('success');
-      setContactModalOpen(true);
-    } catch {
-      setContactTxStatus('error');
-    }
+  function handleConfirm() {
+    // ContactModal now owns the unlock() lifecycle (loading spinner, error
+    // banner + Try again, success rows) and the cache purge on close —
+    // responsibility for surfacing unlock state is fully inside the modal,
+    // so this page no longer needs a redundant inline TransactionStatus
+    // banner for the contact flow.
+    setContactModalOpen(true);
     setConfirmOpen(false);
   }
 
@@ -151,7 +150,8 @@ export default function PlayerProfile() {
         <div className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 px-4 py-3 text-sm text-yellow-300">
           <p className="font-semibold">This profile is currently private</p>
           <p className="text-xs text-yellow-300/80 mt-1">
-            The player has archived their profile and it&apos;s not visible in search results.
+            The player has archived their profile and it&apos;s not visible in
+            search results.
           </p>
         </div>
       )}
@@ -241,18 +241,9 @@ export default function PlayerProfile() {
             className="bg-brand-green text-black font-semibold py-3 rounded-xl hover:opacity-90 transition disabled:opacity-50"
           >
             {contacting
-              ? 'Processing…'
+              ? 'Unlocking…'
               : `Pay to Contact (~${PLATFORM_CONTACT_FEE_XLM} XLM)`}
           </button>
-          {contactTxStatus && (
-            <TransactionStatus
-              status={contactTxStatus}
-              feePaid={
-                contactTxStatus === 'success' ? String(displayFee) : undefined
-              }
-              onHide={() => setContactTxStatus(null)}
-            />
-          )}
           <ConfirmDialog
             isOpen={confirmOpen}
             onConfirm={handleConfirm}

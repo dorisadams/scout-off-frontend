@@ -48,8 +48,44 @@
     "player_not_found": "Joueur non trouvé",
     "no_players": "Aucun joueur trouvé"
   },
+  "validator_dashboard": {
+    "title": "Tableau de bord validateur",
+    "loading": "Vérification du statut de validateur…",
+    "empty_title": "Accès réservé aux validateurs",
+    "empty_description": "Votre portefeuille n'est pas enregistré comme validateur approuvé. Contactez un administrateur pour demander l'accès validateur.",
+    "section_find_player": "Trouver un joueur",
+    "selected_player_id": "ID : {id}",
+    "selected_player_meta": "{position} · {region} · {nationality}"
+  },
   "player_profile": {
     "back_to_scout_dashboard": "← Retour au tableau de bord des scouts"
+  },
+  "scout_profile": {
+    "page_title": "Profil du scout",
+    "page_description": "Parcourez les détails d'abonnement et l'activité récente de ce scout.",
+    "not_found_title": "Scout introuvable",
+    "not_found_description": "Le profil de scout que vous recherchez n'existe pas ou a été supprimé.",
+    "error_title": "Impossible de charger le scout",
+    "error_description": "Un problème est survenu lors du chargement de ce profil de scout. Veuillez réessayer dans un instant.",
+    "back_to_scout_dashboard": "← Retour au tableau de bord des scouts",
+    "stats_contacted_players": "Joueurs contactés",
+    "stats_trial_offers": "Offres d'essai",
+    "metadata_title": "{name} — Profil du scout"
+  },
+  "contact_modal": {
+    "title": "Coordonnées du joueur",
+    "subtitle": "Ces coordonnées ont été débloquées par votre transaction pay_to_contact.",
+    "loading": "Déblocage des coordonnées…",
+    "error_title": "Impossible de déverrouiller les coordonnées",
+    "error_description": "Le déverrouillage en chaîne a échoué. Vous n'avez pas été débité.",
+    "field_email": "E-mail",
+    "field_phone": "Téléphone",
+    "field_telegram": "Telegram",
+    "field_unavailable": "Non fourni",
+    "action_copy": "Copier",
+    "action_copied": "Copié",
+    "action_close": "Fermer",
+    "action_try_again": "Réessayer"
   },
   "player_dashboard": {
     "title": "Tableau de bord des joueurs",
@@ -103,6 +139,29 @@
     "upload": "Télécharger",
     "view_details": "Afficher les détails",
     "view_more": "Afficher plus"
+  },
+  "activity_feed": {
+    "title": "Flux d'activité",
+    "live_badge": "En direct",
+    "no_activity": "Aucune activité récente.",
+    "time_just_now": "à l'instant",
+    "time_seconds": "il y a {seconds}s",
+    "time_minutes": "il y a {minutes}m",
+    "time_hours": "il y a {hours}h",
+    "time_days": "il y a {days}j",
+    "event_player_registered": "{name} s'est inscrit",
+    "event_milestone_approved": "{scout} a approuvé {milestone}",
+    "event_milestone_revoked": "{milestone} révoqué pour {player}",
+    "event_trial_offer_logged": "{player} a reçu une offre d'essai",
+    "event_scout_subscribed": "{scout} s'est abonné",
+    "event_scout_subscribed_with_tier": "{scout} s'est abonné ({tier})",
+    "event_player_contacted": "{scout} a contacté {player}",
+    "event_fees_withdrawn": "Frais de plateforme retirés",
+    "event_fees_withdrawn_with_amount": "Frais de plateforme retirés ({amount} XLM)",
+    "event_unknown": "Événement",
+    "event_default_player": "Joueur",
+    "event_default_scout": "Un scout",
+    "event_default_milestone": "jalon"
   },
   "sponsorship": {
     "badge": "Bientôt disponible",
