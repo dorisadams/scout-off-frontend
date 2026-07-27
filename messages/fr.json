@@ -48,6 +48,15 @@
     "player_not_found": "Joueur non trouvé",
     "no_players": "Aucun joueur trouvé"
   },
+  "validator_dashboard": {
+    "title": "Tableau de bord validateur",
+    "loading": "Vérification du statut de validateur…",
+    "empty_title": "Accès réservé aux validateurs",
+    "empty_description": "Votre portefeuille n'est pas enregistré comme validateur approuvé. Contactez un administrateur pour demander l'accès validateur.",
+    "section_find_player": "Trouver un joueur",
+    "selected_player_id": "ID : {id}",
+    "selected_player_meta": "{position} · {region} · {nationality}"
+  },
   "player_profile": {
     "back_to_scout_dashboard": "← Retour au tableau de bord des scouts"
   },

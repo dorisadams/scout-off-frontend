@@ -48,6 +48,15 @@
     "player_not_found": "TODO: Machine-translated - Mchezaji hajafikiwa",
     "no_players": "TODO: Machine-translated - Hakuna wachezaji waliopatikana"
   },
+  "validator_dashboard": {
+    "title": "TODO: Machine-translated - Dashibodi ya Mthibitishaji",
+    "loading": "TODO: Machine-translated - Inathibitisha hali ya mthibitishaji…",
+    "empty_title": "TODO: Machine-translated - Wathibitishaji Pekee",
+    "empty_description": "TODO: Machine-translated - Pochi yako haijasajiliwa kama mthibitishaji aliyekubaliwa. Wasiliana na msimamizi kuomba ufikiaji wa mthibitishaji.",
+    "section_find_player": "TODO: Machine-translated - Tafuta Mchezaji",
+    "selected_player_id": "TODO: Machine-translated - Kitambulisho: {id}",
+    "selected_player_meta": "TODO: Machine-translated - {position} · {region} · {nationality}"
+  },
   "player_profile": {
     "back_to_scout_dashboard": "← Rudi kwenye Dashibodi ya Scout"
   },

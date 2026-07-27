@@ -48,6 +48,15 @@
     "player_not_found": "Player not found",
     "no_players": "No players found"
   },
+  "validator_dashboard": {
+    "title": "Validator Dashboard",
+    "loading": "Verifying validator status…",
+    "empty_title": "Validator Access Only",
+    "empty_description": "Your wallet is not registered as an approved validator. Contact an administrator to request validator access.",
+    "section_find_player": "Find a Player",
+    "selected_player_id": "ID: {id}",
+    "selected_player_meta": "{position} · {region} · {nationality}"
+  },
   "player_profile": {
     "back_to_scout_dashboard": "← Back to Scout Dashboard"
   },
